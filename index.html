@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportStep | Zapatillas Deportivas Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #1a252f;
+            --success: #2ecc71;
+            --warning: #f39c12;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header y Navegación */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .user-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 15px;
+            background-color: var(--light);
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .user-info i {
+            color: var(--accent);
+        }
+
+        .btn-login, .btn-logout, .btn-cart {
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-login {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-logout {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        .btn-cart {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-login:hover, .btn-logout:hover, .btn-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Banner Principal */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        /* Productos */
+        .products-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary);
+            font-size: 2.2rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-image {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .btn-add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-add-to-cart:hover {
+            background-color: var(--secondary);
+        }
+
+        /* Modales */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            animation: modalAppear 0.3s ease-out;
+        }
+
+        @keyframes modalAppear {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--accent);
+            outline: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--secondary);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .form-footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Carrito */
+        .cart-items {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-info h4 {
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        .cart-item-price {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: 700;
+            padding: 20px 0;
+            border-top: 2px solid #eee;
+            margin-top: 10px;
+        }
+
+        /* Cookies Banner */
+        .cookies-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            z-index: 1500;
+            display: none;
+        }
+
+        .cookies-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 20px;
+        }
+
+        .cookies-text {
+            flex: 1;
+        }
+
+        .cookies-text a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .cookies-text a:hover {
+            text-decoration: underline;
+        }
+
+        .cookies-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-cookie {
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .btn-cookie-accept {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-cookie-reject {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+
+        .footer-links a {
+            display: block;
+            color: #bdc3c7;
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #2c3e50;
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .cookies-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Banner de Cookies -->
+    <div class="cookies-banner" id="cookiesBanner">
+        <div class="cookies-content">
+            <div class="cookies-text">
+                <p>Este sitio web utiliza cookies para mejorar tu experiencia de usuario y recordar tus preferencias. Al continuar navegando, aceptas nuestro uso de cookies. <a href="#" id="cookiePolicyLink">Política de cookies</a></p>
+            </div>
+            <div class="cookies-buttons">
+                <button class="btn-cookie btn-cookie-accept" id="acceptCookies">Aceptar</button>
+                <button class="btn-cookie btn-cookie-reject" id="rejectCookies">Rechazar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-shoe-prints"></i>
+                SportStep
+            </a>
+            
+            <nav class="nav-links">
+                <a href="#products">Productos</a>
+                <a href="#about">Nosotros</a>
+                <a href="#contact">Contacto</a>
+                <div class="user-controls">
+                    <div id="userDisplay" class="user-info" style="display: none;">
+                        <i class="fas fa-user"></i>
+                        <span id="usernameDisplay">Usuario</span>
+                    </div>
+                    <button class="btn-login" id="openLoginModal">
+                        <i class="fas fa-sign-in-alt"></i> Ingresar
+                    </button>
+                    <button class="btn-logout" id="logoutBtn" style="display: none;">
+                        <i class="fas fa-sign-out-alt"></i> Salir
+                    </button>
+                    <button class="btn-cart" id="openCartModal">
+                        <i class="fas fa-shopping-cart"></i> Carrito (<span id="cartCount">0</span>)
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Banner Principal -->
+    <section class="hero">
+        <div class="container">
+            <h1>Zapatillas Deportivas de Alto Rendimiento</h1>
+            <p>Descubre nuestra colección exclusiva de zapatillas diseñadas para atletas y amantes del deporte. Tecnología, comodidad y estilo en un solo paso.</p>
+            <button class="btn-login" id="heroLoginBtn" style="padding: 15px 30px; font-size: 1.1rem;">
+                <i class="fas fa-user-plus"></i> Únete a SportStep
+            </button>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <h2 class="section-title">Nuestros Productos Destacados</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Los productos se cargarán con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Inicio de Sesión -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Iniciar Sesión</h2>
+                <button class="close-modal" id="closeLoginModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Correo Electrónico</label>
+                        <input type="email" id="loginEmail" required placeholder="ejemplo@correo.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Contraseña</label>
+                        <input type="password" id="loginPassword" required placeholder="Ingresa tu contraseña">
+                    </div>
+                    <div class="form-group" style="display: flex; align-items: center;">
+                        <input type="checkbox" id="rememberMe" style="width: auto; margin-right: 10px;">
+                        <label for="rememberMe" style="margin-bottom: 0;">Recordar mis datos</label>
+                    </div>
+                    <button type="submit" class="btn-submit">Ingresar</button>
+                </form>
+                <div class="form-footer">
+                    <p>¿No tienes una cuenta? <a href="#" id="switchToRegister">Regístrate aquí</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Registro -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Crear Cuenta</h2>
+                <button class="close-modal" id="closeRegisterModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">Nombre Completo</label>
+                        <input type="text" id="registerName" required placeholder="Juan Pérez">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Correo Electrónico</label>
+                        <input type="email" id="registerEmail" required placeholder="ejemplo@correo.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Contraseña</label>
+                        <input type="password" id="registerPassword" required placeholder="Crea una contraseña segura">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPreferences">Preferencias de Producto</label>
+                        <select id="registerPreferences">
+                            <option value="running">Running</option>
+                            <option value="training">Training</option>
+                            <option value="basketball">Baloncesto</option>
+                            <option value="lifestyle">Estilo de vida</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="display: flex; align-items: center;">
+                        <input type="checkbox" id="acceptTerms" style="width: auto; margin-right: 10px;" required>
+                        <label for="acceptTerms" style="margin-bottom: 0;">Acepto los términos y condiciones</label>
+                    </div>
+                    <button type="submit" class="btn-submit">Crear Cuenta</button>
+                </form>
+                <div class="form-footer">
+                    <p>¿Ya tienes una cuenta? <a href="#" id="switchToLogin">Inicia sesión aquí</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal del Carrito -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Tu Carrito de Compras</h2>
+                <button class="close-modal" id="closeCartModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="cart-items" id="cartItems">
+                    <!-- Los productos del carrito se cargarán aquí -->
+                    <p id="emptyCartMessage">Tu carrito está vacío</p>
+                </div>
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+                <button class="btn-submit" id="checkoutBtn" style="display: none;">Proceder al Pago</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>SportStep</h3>
+                    <p>Tu destino para zapatillas deportivas de alta calidad. Rendimiento, comodidad y estilo en cada paso.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <div class="footer-links">
+                        <a href="#products">Productos</a>
+                        <a href="#about">Sobre Nosotros</a>
+                        <a href="#contact">Contacto</a>
+                        <a href="#" id="footerCookieSettings">Configuración de Cookies</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-map-marker-alt"></i> Av. Deportiva 123, Ciudad</a>
+                        <a href="#"><i class="fas fa-phone"></i> +1 234 567 890</a>
+                        <a href="#"><i class="fas fa-envelope"></i> info@sportstep.com</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 SportStep. Todos los derechos reservados. | <a href="#" style="color: #bdc3c7;">Política de Privacidad</a> | <a href="#" style="color: #bdc3c7;">Términos de Uso</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Datos de productos
+        const products = [
+            {
+                id: 1,
+                name: "Zapatillas Runner Pro",
+                description: "Para corredores de larga distancia con amortiguación de última generación.",
+                price: 129.99,
+                image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1112&q=80"
+            },
+            {
+                id: 2,
+                name: "Training Force X",
+                description: "Ideal para entrenamiento de fuerza y crossfit con suela antideslizante.",
+                price: 109.99,
+                image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1064&q=80"
+            },
+            {
+                id: 3,
+                name: "Basket Jump Elite",
+                description: "Diseñadas para baloncesto con máximo agarre y soporte para saltos.",
+                price: 149.99,
+                image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80"
+            },
+            {
+                id: 4,
+                name: "Urban Lite Walkers",
+                description: "Zapatillas casuales para el día a día con estilo urbano y comodidad premium.",
+                price: 89.99,
+                image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1025&q=80"
+            }
+        ];
+
+        // Estado de la aplicación
+        let currentUser = null;
+        let cart = [];
+        let cookiesAccepted = false;
+
+        // Elementos del DOM
+        const cookiesBanner = document.getElementById('cookiesBanner');
+        const acceptCookiesBtn = document.getElementById('acceptCookies');
+        const rejectCookiesBtn = document.getElementById('rejectCookies');
+        const openLoginModalBtn = document.getElementById('openLoginModal');
+        const closeLoginModalBtn = document.getElementById('closeLoginModal');
+        const loginModal = document.getElementById('loginModal');
+        const openRegisterModalBtn = document.getElementById('switchToRegister');
+        const closeRegisterModalBtn = document.getElementById('closeRegisterModal');
+        const registerModal = document.getElementById('registerModal');
+        const switchToLoginBtn = document.getElementById('switchToLogin');
+        const switchToRegisterBtn = document.getElementById('switchToRegister');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const userDisplay = document.getElementById('userDisplay');
+        const usernameDisplay = document.getElementById('usernameDisplay');
+        const openCartModalBtn = document.getElementById('openCartModal');
+        const closeCartModalBtn = document.getElementById('closeCartModal');
+        const cartModal = document.getElementById('cartModal');
+        const cartItems = document.getElementById('cartItems');
+        const cartCount = document.getElementById('cartCount');
+        const cartTotal = document.getElementById('cartTotal');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const emptyCartMessage = document.getElementById('emptyCartMessage');
+        const productsGrid = document.getElementById('productsGrid');
+        const heroLoginBtn = document.getElementById('heroLoginBtn');
+        const footerCookieSettings = document.getElementById('footerCookieSettings');
+
+        // Inicializar la aplicación
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verificar cookies
+            checkCookies();
+            
+            // Cargar usuario desde cookies
+            loadUserFromCookies();
+            
+            // Cargar carrito desde cookies
+            loadCartFromCookies();
+            
+            // Mostrar productos
+            renderProducts();
+            
+            // Actualizar interfaz
+            updateUI();
+            
+            // Mostrar banner de cookies si no se han aceptado
+            if (!cookiesAccepted) {
+                setTimeout(() => {
+                    cookiesBanner.style.display = 'block';
+                }, 1000);
+            }
+        });
+
+        // Funciones de cookies
+        function setCookie(name, value, days) {
+            let expires = "";
+            if (days) {
+                const date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                expires = "; expires=" + date.toUTCString();
+            }
+            document.cookie = name + "=" + encodeURIComponent(JSON.stringify(value)) + expires + "; path=/";
+        }
+
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            
+            for(let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) === ' ') {
+                    c = c.substring(1);
+                }
+                if (c.indexOf(nameEQ) === 0) {
+                    return JSON.parse(decodeURIComponent(c.substring(nameEQ.length)));
+                }
+            }
+            
+            return null;
+        }
+
+        function deleteCookie(name) {
+            document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+        }
+
+        function checkCookies() {
+            const preferences = getCookie('cookie_preferences');
+            if (preferences && preferences.accepted) {
+                cookiesAccepted = true;
+            }
+        }
+
+        function saveUserToCookies(user) {
+            if (cookiesAccepted) {
+                setCookie('sportstep_user', user, 30); // Guardar por 30 días
+            } else {
+                // Si no se aceptaron cookies, usar sessionStorage
+                sessionStorage.setItem('sportstep_user', JSON.stringify(user));
+            }
+        }
+
+        function loadUserFromCookies() {
+            const user = getCookie('sportstep_user');
+            if (user) {
+                currentUser = user;
+            } else {
+                // Intentar cargar desde sessionStorage
+                const sessionUser = sessionStorage.getItem('sportstep_user');
+                if (sessionUser) {
+                    currentUser = JSON.parse(sessionUser);
+                }
+            }
+        }
+
+        function saveCartToCookies() {
+            if (cookiesAccepted) {
+                setCookie('sportstep_cart', cart, 7); // Guardar carrito por 7 días
+            } else {
+                // Si no se aceptaron cookies, usar sessionStorage
+                sessionStorage.setItem('sportstep_cart', JSON.stringify(cart));
+            }
+        }
+
+        function loadCartFromCookies() {
+            const savedCart = getCookie('sportstep_cart');
+            if (savedCart) {
+                cart = savedCart;
+            } else {
+                // Intentar cargar desde sessionStorage
+                const sessionCart = sessionStorage.getItem('sportstep_cart');
+                if (sessionCart) {
+                    cart = JSON.parse(sessionCart);
+                }
+            }
+        }
+
+        // Funciones de la aplicación
+        function renderProducts() {
+            productsGrid.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-price">$${product.price.toFixed(2)}</div>
+                        <button class="btn-add-to-cart" data-id="${product.id}">
+                            <i class="fas fa-cart-plus"></i> Añadir al Carrito
+                        </button>
+                    </div>
+                `;
+                
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Añadir event listeners a los botones de carrito
+            document.querySelectorAll('.btn-add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+        }
+
+        function addToCart(productId) {
+            // Verificar si el usuario está logueado
+            if (!currentUser) {
+                alert('Por favor, inicia sesión para añadir productos al carrito');
+                openLoginModal();
+                return;
+            }
+            
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            // Verificar si el producto ya está en el carrito
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    quantity: 1,
+                    image: product.image
+                });
+            }
+            
+            // Guardar carrito en cookies
+            saveCartToCookies();
+            
+            // Actualizar interfaz
+            updateCartUI();
+            
+            // Mostrar confirmación
+            alert(`${product.name} añadido al carrito`);
+        }
+
+        function updateCartUI() {
+            // Actualizar contador
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Actualizar modal del carrito
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+                cartItems.innerHTML = '<p id="emptyCartMessage">Tu carrito está vacío</p>';
+                checkoutBtn.style.display = 'none';
+                cartTotal.textContent = '$0.00';
+            } else {
+                emptyCartMessage.style.display = 'none';
+                
+                let itemsHTML = '';
+                let total = 0;
+                
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    
+                    itemsHTML += `
+                        <div class="cart-item">
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <img src="${item.image}" alt="${item.name}" style="width: 60px; height: 60px; border-radius: 8px; object-fit: cover;">
+                                <div class="cart-item-info">
+                                    <h4>${item.name}</h4>
+                                    <p>Cantidad: ${item.quantity}</p>
+                                </div>
+                            </div>
+                            <div class="cart-item-price">$${itemTotal.toFixed(2)}</div>
+                        </div>
+                    `;
+                });
+                
+                cartItems.innerHTML = itemsHTML;
+                cartTotal.textContent = `$${total.toFixed(2)}`;
+                checkoutBtn.style.display = 'block';
+            }
+        }
+
+        function updateUI() {
+            // Actualizar información de usuario
+            if (currentUser) {
+                userDisplay.style.display = 'flex';
+                usernameDisplay.textContent = currentUser.name;
+                openLoginModalBtn.style.display = 'none';
+                logoutBtn.style.display = 'block';
+            } else {
+                userDisplay.style.display = 'none';
+                openLoginModalBtn.style.display = 'block';
+                logoutBtn.style.display = 'none';
+            }
+            
+            // Actualizar carrito
+            updateCartUI();
+        }
+
+        function openLoginModal() {
+            loginModal.style.display = 'flex';
+            registerModal.style.display = 'none';
+        }
+
+        function openRegisterModal() {
+            registerModal.style.display = 'flex';
+            loginModal.style.display = 'none';
+        }
+
+        function closeModals() {
+            loginModal.style.display = 'none';
+            registerModal.style.display = 'none';
+            cartModal.style.display = 'none';
+        }
+
+        // Event Listeners
+        acceptCookiesBtn.addEventListener('click', function() {
+            cookiesAccepted = true;
+            setCookie('cookie_preferences', { accepted: true, date: new Date().toISOString() }, 365);
+            cookiesBanner.style.display = 'none';
+            
+            // Si hay usuario logueado, guardar en cookies
+            if (currentUser) {
+                saveUserToCookies(currentUser);
+            }
+            
+            // Guardar carrito en cookies
+            saveCartToCookies();
+            
+            alert('¡Gracias por aceptar nuestras cookies! Tus preferencias han sido guardadas.');
+        });
+
+        rejectCookiesBtn.addEventListener('click', function() {
+            cookiesBanner.style.display = 'none';
+            alert('Has rechazado las cookies. Algunas funcionalidades pueden estar limitadas.');
+        });
+
+        openLoginModalBtn.addEventListener('click', openLoginModal);
+        heroLoginBtn.addEventListener('click', openLoginModal);
+        closeLoginModalBtn.addEventListener('click', closeModals);
+        closeRegisterModalBtn.addEventListener('click', closeModals);
+        closeCartModalBtn.addEventListener('click', closeModals);
+
+        openRegisterModalBtn.addEventListener('click', openRegisterModal);
+        switchToRegisterBtn.addEventListener('click', openRegisterModal);
+        switchToLoginBtn.addEventListener('click', openLoginModal);
+
+        openCartModalBtn.addEventListener('click', function() {
+            if (!currentUser) {
+                alert('Por favor, inicia sesión para ver tu carrito');
+                openLoginModal();
+                return;
+            }
+            
+            cartModal.style.display = 'flex';
+        });
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            
+            // Simulación de login (en un caso real se validaría con backend)
+            if (email && password) {
+                currentUser = {
+                    email: email,
+                    name: email.split('@')[0], // Simular nombre del email
+                    preferences: 'running'
+                };
+                
+                // Guardar usuario
+                if (rememberMe) {
+                    saveUserToCookies(currentUser);
+                } else {
+                    // Si no quiere recordar, guardar solo en sesión
+                    sessionStorage.setItem('sportstep_user', JSON.stringify(currentUser));
+                }
+                
+                // Actualizar interfaz
+                updateUI();
+                
+                // Cerrar modal
+                closeModals();
+                
+                // Mostrar mensaje de bienvenida
+                alert(`¡Bienvenido de nuevo, ${currentUser.name}!`);
+                
+                // Limpiar formulario
+                loginForm.reset();
+            } else {
+                alert('Por favor, completa todos los campos');
+            }
+        });
+
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const preferences = document.getElementById('registerPreferences').value;
+            
+            if (name && email && password) {
+                currentUser = {
+                    email: email,
+                    name: name,
+                    preferences: preferences
+                };
+                
+                // Guardar usuario en cookies (ya que se aceptaron términos)
+                saveUserToCookies(currentUser);
+                
+                // Actualizar interfaz
+                updateUI();
+                
+                // Cerrar modal
+                closeModals();
+                
+                // Mostrar mensaje de bienvenida
+                alert(`¡Cuenta creada con éxito! Bienvenido a SportStep, ${name}.`);
+                
+                // Limpiar formulario
+                registerForm.reset();
+            } else {
+                alert('Por favor, completa todos los campos obligatorios');
+            }
+        });
+
+        logoutBtn.addEventListener('click', function() {
+            if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+                currentUser = null;
+                
+                // Eliminar cookies de usuario
+                deleteCookie('sportstep_user');
+                sessionStorage.removeItem('sportstep_user');
+                
+                // Actualizar interfaz
+                updateUI();
+                
+                alert('Has cerrado sesión correctamente');
+            }
+        });
+
+        checkoutBtn.addEventListener('click', function() {
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            // Simular proceso de pago
+            alert(`Procesando pago por un total de $${total.toFixed(2)}...\n\n¡Gracias por tu compra, ${currentUser.name}!`);
+            
+            // Vaciar carrito
+            cart = [];
+            saveCartToCookies();
+            updateCartUI();
+            closeModals();
+        });
+
+        footerCookieSettings.addEventListener('click', function(e) {
+            e.preventDefault();
+            cookiesBanner.style.display = 'block';
+        });
+
+        // Cerrar modales al hacer clic fuera de ellos
+        window.addEventListener('click', function(e) {
+            if (e.target === loginModal || e.target === registerModal || e.target === cartModal) {
+                closeModals();
+            }
+        });
+
+        // Mostrar información de cookies en consola (para depuración)
+        console.log('Cookies actuales:', document.cookie);
+    </script>
+</body>
+</html>
